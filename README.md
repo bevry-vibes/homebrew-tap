@@ -21,7 +21,7 @@ brew trust desert-ant-labs/tap
 
 `agent-detect` installs `sqlite` as a dependency. `ai-export` installs `sqlite`, `gitleaks`, and `bevry-vibes/tap/agent-detect` everywhere; on Apple silicon macOS it also installs `desert-ant-labs/tap/desertant`. This tap does not duplicate the upstream formula.
 
-On Linux, `ai-export` does not declare `desertant` as a Homebrew dependency: the upstream `desert-ant-labs/tap/desertant` formula has a top-level `depends_on macos: :sonoma` stanza, which Homebrew 7 rejects on Linux (`desertant: This formula requires macOS.`). Until upstream scopes that requirement inside `on_macos`, install the [Desert Ant CLI](https://github.com/Desert-Ant-Labs/desert-ant-cli) for companion redaction and titles with its Linux installer:
+On Linux, `ai-export` does not declare `desertant` as a Homebrew dependency: the upstream `desert-ant-labs/tap/desertant` formula has a top-level `depends_on macos: :sonoma` stanza, which Homebrew 7 rejects on Linux (`desertant: This formula requires macOS.`). Until upstream scopes that requirement inside `on_macos` ([Desert-Ant-Labs/desert-ant-cli#52](https://github.com/Desert-Ant-Labs/desert-ant-cli/issues/52)), install the [Desert Ant CLI](https://github.com/Desert-Ant-Labs/desert-ant-cli) for companion redaction and titles with its Linux installer:
 
 ```sh
 curl -fsSL https://desertant.com/install.sh | sh

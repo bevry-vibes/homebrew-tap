@@ -40,7 +40,8 @@ class AiExport < Formula
       export PATH="#{formula_opt_bin("sqlite")}:$PATH"
       exec "#{libexec}/ai-export" "$@"
     SH
-    chmod 0755, libexec/"ai-export", bin/"ai-export"
+    chmod 0755, libexec/"ai-export"
+    chmod 0755, bin/"ai-export"
   end
 
   def caveats

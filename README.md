@@ -8,7 +8,8 @@ Homebrew requires non-official taps to be trusted before it loads their formulae
 
 ```sh
 brew trust bevry-vibes/tap
-brew trust desert-ant-labs/tap   # Apple silicon macOS and Linux: provides desertant
+brew tap desert-ant-labs/tap      # Apple silicon macOS and Linux: provides desertant
+brew trust desert-ant-labs/tap
 brew install bevry-vibes/tap/agent-detect
 brew install bevry-vibes/tap/ai-export
 ```
@@ -17,7 +18,7 @@ brew install bevry-vibes/tap/ai-export
 
 Both formulae install a small `bin/` wrapper that prepends Homebrew's `sqlite` `opt_bin` to `PATH` (because `sqlite` is keg-only on macOS) and then executes the real binary in `libexec/`. User `AGENT_DETECT`, `GITLEAKS`, and `DESERTANT` overrides still work.
 
-Installing only a fully qualified formula trusts that formula, not its dependencies. Trust both taps first as above, or trust the dependency formulae individually with `brew trust --formula <user>/<tap>/<name>`. In an interactive terminal, installing a fully qualified formula also prompts before trusting it.
+Installing only a fully qualified formula trusts that formula, not its dependencies. Trust both taps first as above, or trust the dependency formulae individually with `brew trust --formula <user>/<tap>/<name>`. `brew install` does not tap a dependency's third-party tap on its own, so `ai-export` needs `brew tap desert-ant-labs/tap` before install. In an interactive terminal, installing a fully qualified formula also prompts before trusting it.
 
 ## Platforms and limits
 

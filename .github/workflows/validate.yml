@@ -78,6 +78,7 @@ jobs:
         run: |
           set -eu
           brew trust bevry-vibes/tap
+          brew tap desert-ant-labs/tap
           brew trust desert-ant-labs/tap
           brew install bevry-vibes/tap/agent-detect
           agent-detect --version

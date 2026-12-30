@@ -78,8 +78,10 @@ jobs:
         run: |
           set -eu
           brew trust bevry-vibes/tap
-          brew tap desert-ant-labs/tap
-          brew trust desert-ant-labs/tap
+          if [ "$RUNNER_OS" = "macOS" ]; then
+            brew tap desert-ant-labs/tap
+            brew trust desert-ant-labs/tap
+          fi
           brew install bevry-vibes/tap/agent-detect
           agent-detect --version
           agent-detect identify --harness=opencode --provider=opencode-go --model=glm-5.3-flash >/dev/null
@@ -93,7 +95,14 @@ jobs:
           agent-detect --version
           sqlite3 --version
           gitleaks version
-          desertant --version
-          da --version
+          if [ "$RUNNER_OS" = "macOS" ]; then
+            desertant --version
+            da --version
+          else
+            if command -v desertant >/dev/null 2>&1; then
+              echo "desertant should not be installed by ai-export on Linux" >&2
+              exit 1
+            fi
+          fi
           grep -F "$(brew --prefix sqlite)/bin" "$(brew --prefix)/bin/ai-export"
           brew test bevry-vibes/tap/ai-export

@@ -21,7 +21,6 @@ class AiExport < Formula
   end
 
   on_linux do
-    depends_on "desert-ant-labs/tap/desertant"
     on_arm do
       url "#{base}/ai-export-linux-aarch64"
       sha256 "34f2ca01d337d55358828459c5d897ac1e5091b96272915272ac0fe562b8d7c4"

@@ -4,12 +4,13 @@ class AgentDetect < Formula
   version "2026.12.29-1"
   license "RPL-1.5"
 
-  depends_on macos: :sequoia
   depends_on "sqlite"
 
   base = "https://github.com/bevry-vibes/agent-detect/releases/download/#{version}"
 
   on_macos do
+    depends_on macos: :sequoia
+
     on_arm do
       url "#{base}/agent-detect-macos-aarch64"
       sha256 "8e49fcbe5f80a4868bda9a81ad018fcaa5e7e8edca315eda8ea9dfa86c22f3e2"

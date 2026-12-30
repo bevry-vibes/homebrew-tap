@@ -6,12 +6,13 @@ class AiExport < Formula
 
   depends_on "bevry-vibes/tap/agent-detect"
   depends_on "gitleaks"
-  depends_on macos: :sequoia
   depends_on "sqlite"
 
   base = "https://github.com/bevry-vibes/ai-export/releases/download/#{version}"
 
   on_macos do
+    depends_on macos: :sequoia
+
     on_arm do
       depends_on "desert-ant-labs/tap/desertant"
       url "#{base}/ai-export-macos-aarch64"

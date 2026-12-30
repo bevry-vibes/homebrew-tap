@@ -36,7 +36,7 @@ class AgentDetect < Formula
       export PATH="#{formula_opt_bin("sqlite")}:$PATH"
       exec "#{libexec}/agent-detect" "$@"
     SH
-    chmod 0755, bin/"agent-detect"
+    chmod 0755, libexec/"agent-detect", bin/"agent-detect"
   end
 
   test do
